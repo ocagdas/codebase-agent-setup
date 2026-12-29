@@ -10,7 +10,7 @@
     "BRANCHING.md": "4567a50d46145f75d6d81e727dd95d6c1af51a95873a20c8421a80f112a0420f",
     "CODE_OF_CONDUCT.md": "cd440550777ef686f44763bd5b2cc0f32c6a79fc91a5de86b2698b86c1088d32",
     "docs/development/github-policy-setup.md": "4a10ec371740751b38882d17219c924de3287689d40c3db24591a627cac56ed2",
-    "docs/development/repository-standard-design.md": "e9a53b99a875866cfc4d0efbc786ceb9245bb94ae95c8d666e6d4e1c1a09562c",
+    "docs/development/repository-standard-design.md": "2e2aa1b9a00291bf40a50c06a35e0bb65947b739454cf8fa108b002867760e0e",
     "scripts/check_branch_policy.py": "ad84de3bbcb0646184261aa9901e1d0ab17e3a3786fad1034754064b2b1d0694",
     "scripts/check_repository_standard.py": "cea1b58a1f53469f5d9872916b6ccb4afa3a99622619fbed491aa43471ccf2b0",
     "scripts/check_workflow_pins.py": "78a6ac1990ba7ca80788c8a6064cfed0a425c38cdbb2e6d739f7805459e71fd8",

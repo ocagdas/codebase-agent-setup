@@ -18,7 +18,7 @@ codebase-agent-setup is ready for a project pilot. pyproject.toml is the sole pa
   with `--dry-run` previews; `--behaviour preserve|upgrade|override` defaults to upgrade. Installed settings docs are slim;
   administration belongs in CAS user docs. Live-repo export and full-guidance capsule recovery remain future work.
 - Community documentation and pinned CI for formatting, analysis, contract checks, unit/platform matrices, strict integration and wheel/source payload verification.
-- Quality-gated package bump/tag automation, configurable release trunk, atomic publication and common version/gate interfaces. Public GitHub Release/PyPI publication remains disabled.
+- Quality-gated package bump/tag automation, configurable release trunk, atomic publication and common version/gate interfaces. Qualified minor and major tags publish GitHub Releases. PyPI remains disabled.
 
 ## Functional limits
 

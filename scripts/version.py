@@ -166,7 +166,8 @@ def main(argv=None) -> int:
                     "version": version,
                     "tag": args.tag,
                     "source_commit": git("rev-parse", "HEAD"),
-                    "publish": False,
+                    "publish": shared.change_kind(project_version(git("show", "HEAD^1:pyproject.toml")), version)
+                    in {"minor", "major"},
                 },
                 github_output=args.github_output,
             )
