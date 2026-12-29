@@ -159,7 +159,14 @@ class PublishVersionTests(unittest.TestCase):
         self.assertIn(result["version_commit"], self.git("ls-remote", "origin", "refs/heads/release/next"))
         self.assertIn(self.source, self.git("ls-remote", "origin", "refs/heads/main"))
 
-    def test_release_identity_and_disabled_publication(self):
+    def test_minor_and_major_release_publication(self):
+        for kind, tag in (("minor", "v1.2.0"), ("major", "v2.0.0")):
+            self.script(kind)
+            self.git("commit", "-am", kind)
+            self.script("tag")
+            self.assertTrue(json.loads(self.script("classify-release", "--tag", tag))["publish"])
+
+    def test_release_identity_and_patch_candidate(self):
         self.publish()
         result = json.loads(self.script("classify-release", "--tag", "v1.1.1"))
         self.assertIs(result["publish"], False)

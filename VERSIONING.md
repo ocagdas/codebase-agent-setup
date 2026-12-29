@@ -19,7 +19,7 @@ python scripts/version.py classify-release --tag v1.2.0 --github-output
 
 Numeric MAJOR.MINOR.PATCH is required; leading zeros, prereleases, inconsistent mirrors and equal/decreasing requested values are rejected. `current` defaults to JSON. Classifiers do not mutate Git. `classify-ci` returns integer `schema_version: 1`, `mode: patch|tag|none`, target `version`, `tag` and `source_commit`. Supply `--merged` only after verifying merged-PR association; merge commits are also recognized from history. Classifiers describe a commit; the workflow restricts which branch may publish it.
 
-`--github-output` explicitly writes step outputs. `classify-release` requires tag, HEAD and package version to agree and always returns `publish: false`. Public GitHub Release/PyPI publication remains disabled.
+`--github-output` explicitly writes step outputs. `classify-release` requires tag, HEAD and package version to agree and returns `publish: true` for minor and major increases relative to the first parent. Qualified minor and major tags publish GitHub Releases. PyPI remains disabled.
 
 Local bump commands edit pyproject.toml but do not commit/push. Use a clean, current selected-trunk checkout for a maintainer version increase; review, commit and push through authorized maintainer procedures. `tag` requires a clean tree, creates an annotated tag, and never moves an existing tag. The same-commit tag is an idempotent no-op. Local tagging does not run CI.
 
@@ -76,12 +76,13 @@ Tags trigger full release-readiness checks and validated wheel/source artifacts.
 ## Shared implementation and published verification
 
 [REPOSITORY_STRUCTURE.md](REPOSITORY_STRUCTURE.md) links the authoritative shared
-interfaces and conformance suite. codebase-agent-setup keeps its mirror/build adapter and leaves
-public publication disabled. The standard design owns cross-repository semantics;
+interfaces and conformance suite. codebase-agent-setup keeps its mirror/build adapter and publishes qualified GitHub Releases. The standard design owns cross-repository semantics;
 this document owns codebase-agent-setup's operational settings and recovery commands.
 
-`verify-release.yml` is dormant by default. For an existing published release, set
-`CBSETUP_VERIFY_PUBLISHED_RELEASES=true` and dispatch with its tag. It verifies the
+`verify-release.yml` runs after publication and can be dispatched for an existing tag.
+To deliberately publish a patch, dispatch Release readiness on the version tag
+with the publish option enabled. A branch dispatch only builds candidates.
+Reruns verify existing published assets without replacing them. It verifies the
 downloaded wheel, CLI and consumer resources; it does not enable a publisher or replace
 assets. See [CI.md](CI.md) for build qualification and [VALIDATION.md](VALIDATION.md)
 for actual evidence. Hosted setup/state belongs to the [setup guide](docs/development/github-policy-setup.md).

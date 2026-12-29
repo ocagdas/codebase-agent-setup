@@ -67,7 +67,7 @@ python scripts/build_release.py --verify-only
 
 The build command requires empty output, verifies tag/version consistency when a tag is supplied, builds one wheel and one source distribution, validates metadata with Twine, checks wheel licenses/payload, installs the wheel in a disposable environment, and writes checksummed `provenance.json` and `SHA256SUMS`. Build defaults to `.quality/release`; choose another directory with `--output`. A manifest detects changed bytes; it does not authenticate an arbitrary publisher.
 
-The **Release readiness** workflow runs on version tags or manual dispatch, reuses the entire CI gate and uploads a validated release candidate only after GO. It prepares artifacts without publishing, changing versions or moving tags. Tag names must match pyproject.toml, the sole package-version source.
+The **Release readiness** workflow runs on version tags or manual dispatch, reuses the entire CI gate and uploads a validated release candidate only after GO. Minor and major tags on trunk then publish a GitHub Release and verify the downloaded assets. Patch tags require explicit publication via manual dispatch. The workflow never moves tags. Tag names must match pyproject.toml, the sole package-version source.
 
 ## Maintainer setup
 

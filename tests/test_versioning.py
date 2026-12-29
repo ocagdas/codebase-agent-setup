@@ -70,6 +70,18 @@ class VersioningTests(unittest.TestCase):
         detect = next(s["run"] for s in steps if s.get("name") == "Detect merged pull request")
         self.assertIn('scripts/merged_pr.py --source "$SOURCE" --trunk "$TRUNK"', detect)
         release = workflow("release.yml")
+        jobs = release["jobs"]
+        self.assertEqual(jobs["publish"]["needs"], "release-candidate")
+        self.assertEqual(jobs["publish"]["permissions"], {"contents": "write"})
+        for condition in (
+            "github.ref_type == 'tag'",
+            "outputs.commit == github.sha",
+            "outputs.publish == 'true'",
+            "inputs.publish",
+        ):
+            self.assertIn(condition, jobs["publish"]["if"])
+        self.assertEqual(jobs["verify"]["needs"], "publish")
+        self.assertNotIn("if", workflow("verify-release.yml")["jobs"]["verify-release"])
         self.assertEqual(release["permissions"]["pull-requests"], "read")
         self.assertIn("needs.checks.result == 'success'", release["jobs"]["release-candidate"]["if"])
 

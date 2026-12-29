@@ -33,4 +33,4 @@ This is the tooling distribution's actionable backlog. Consumer feature work sti
 - Run a hosted knowledge publication/second-developer consumption pilot before marking team distribution delivered.
 - Prioritize additional languages, summary reuse, cache retention, deduplication and non-ancestor reuse only from measured bottlenecks.
 
-Public GitHub Release/PyPI publication remains disabled. Any future publication policy requires an explicit owner decision and qualification of downloaded assets; standardization does not authorize it.
+Qualified minor and major tags publish GitHub Releases. PyPI remains disabled. Confirm downloaded-asset verification on the first eligible tag.
