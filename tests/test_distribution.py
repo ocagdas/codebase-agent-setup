@@ -73,6 +73,12 @@ class DistributionTests(unittest.TestCase):
                     "project/ai_workflow/tools/bootstrap_validation.py",
                     "project/ai_workflow/tools/knowledge_state.py",
                     "project/ai_workflow/bootstrap.schema.json",
+                    "project/ai_workflow/tool_registry.json",
+                    "project/ai_workflow/tools/codex_manual.md",
+                    "project/ai_workflow/tools/claude_manual.md",
+                    "project/ai_workflow/tools/copilot_manual.md",
+                    "project/ai_workflow/tools/cursor_manual.md",
+                    "project/ai_workflow/tools/gemini_manual.md",
                 ):
                     self.assertTrue((resources[mode] / name).is_file(), name)
                 self.assertEqual(
