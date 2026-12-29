@@ -8,6 +8,7 @@ import sys
 from .resources import PACKAGE_ROOT as ROOT, RESOURCE_ROOT
 
 COMMANDS = {
+    "tools": ("tool_catalog", "List supported tools and their instruction/manual file paths"),
     "template": ("templates", "Create an editable baseline for single or fleet installation"),
     "install": ("install", "Seed or upgrade a repository's tool-neutral agent guide"),
     "capsule": ("capsule", "Capture, inspect and replay a setup; always redacted"),
